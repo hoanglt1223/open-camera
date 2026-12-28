@@ -43,9 +43,9 @@ android_app {
     aaptflags: [
         // DO NOT EDIT THIS SECTION MANUALLY
         "--version-name",
-        "0.1.0-beta8",
+        "0.1.0-beta9",
         "--version-code",
-        "8",
+        "9",
     ],
 
     required: [

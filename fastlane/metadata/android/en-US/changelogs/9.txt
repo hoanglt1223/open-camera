@@ -1,0 +1,1 @@
+- Settings > Send device report: tests every lens (opens it and checks for a colour picture) and, after you preview it, sends the result so your phone gets a checked profile. No photos, location or IDs are sent.
