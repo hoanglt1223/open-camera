@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Camera for Android: open-source HDR, night and Pro camera</title>
+<meta name="description" content="Open Camera is a free, open-source Android camera app (Apache-2.0) with multi-frame HDR, night mode, looks, Pro controls with RAW and lens profiles for your phone. No ads, no trackers.">
+<link rel="canonical" href="https://opencam.hoangha.shop/">
+<link rel="alternate" hreflang="en" href="https://opencam.hoangha.shop/">
+<link rel="alternate" hreflang="vi" href="https://opencam.hoangha.shop/vi">
+<link rel="alternate" hreflang="x-default" href="https://opencam.hoangha.shop/">
+<meta name="theme-color" content="#0b1414">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Open Camera">
+<meta property="og:title" content="Open Camera for Android: open-source HDR, night and Pro camera">
+<meta property="og:description" content="Multi-frame HDR, night mode, looks, Pro controls with RAW and lens profiles for your phone. Free, open source, no ads, no trackers.">
+<meta property="og:url" content="https://opencam.hoangha.shop/">
+<meta property="og:image" content="https://opencam.hoangha.shop/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Open Camera logo and the camera screen in Portrait mode with 0.6, 1x and 2 zoom chips">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Open Camera for Android: open-source HDR, night and Pro camera">
+<meta name="twitter:description" content="Multi-frame HDR, night mode, looks, Pro controls with RAW and lens profiles for your phone. Free and open source.">
+<meta name="twitter:image" content="https://opencam.hoangha.shop/og-image.png">
+<link rel="preload" as="image" href="/assets/img/shot-1-720.webp" imagesrcset="/assets/img/shot-1-360.webp 360w, /assets/img/shot-1-720.webp 720w" imagesizes="320px" fetchpriority="high">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Open Camera",
+  "alternateName": "dev.opencamera.app",
+  "description": "Open-source Android camera app with multi-frame HDR, night mode, looks, Pro controls with RAW capture and per-device lens profiles.",
+  "url": "https://opencam.hoangha.shop/",
+  "operatingSystem": "Android 8.0 or newer",
+  "applicationCategory": "MultimediaApplication",
+  "applicationSubCategory": "PhotographyApplication",
+  "softwareVersion": "0.1.0-beta9",
+  "downloadUrl": "https://github.com/hoanglt1223/open-camera/releases/download/v0.1.0-beta9/open-camera-0.1.0-beta9.apk",
+  "installUrl": "https://github.com/hoanglt1223/open-camera/releases",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "isAccessibleForFree": true,
+  "image": "https://opencam.hoangha.shop/og-image.png",
+  "screenshot": [
+    "https://opencam.hoangha.shop/assets/img/shot-1-720.webp",
+    "https://opencam.hoangha.shop/assets/img/shot-2-720.webp",
+    "https://opencam.hoangha.shop/assets/img/shot-3-720.webp"
+  ],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "sameAs": ["https://github.com/hoanglt1223/open-camera"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is this the same app as the Open Camera on Google Play?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. This Open Camera (dev.opencamera.app) is a separate project, forked from LineageOS Aperture. It is unrelated to net.sourceforge.opencamera, and the two can be installed side by side." } },
+    { "@type": "Question", "name": "Should I download the full or the foss build?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Pick full (about 160 MB) if you want AI features, Portrait, Panorama, Document mode with offline OCR and the retouch tools. Pick foss (about 18 MB) if you want a small build without prebuilt ML runtimes, OpenCV or models. Everything else is the same." } },
+    { "@type": "Question", "name": "Is it on Google Play or F-Droid?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It is not on Google Play. Inclusion in the main F-Droid repository is pending. Today you can install the signed APK from GitHub releases, or add the project's own F-Droid repository to F-Droid, Neo Store or Droid-ify to get updates." } },
+    { "@type": "Question", "name": "Does the app connect to the internet?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Not by default. Optional models are downloaded from the project's GitHub releases only after you confirm, and are checked against a SHA-256 hash. A device report is sent only when you tap Send after reading it. Crash reports stay on the phone unless you share them." } },
+    { "@type": "Question", "name": "Will it work on my phone?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Open Camera works on most phones with Android 8.0 or newer. It scans your cameras on first launch and builds a lens profile. It is tested on the Xiaomi Mi 10T Lite, and a POCO X8 Pro / REDMI Turbo 5 profile is bundled." } },
+    { "@type": "Question", "name": "How do I check that the APK is genuine?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Release APKs are signed with a certificate whose SHA-256 fingerprint is 999623e2de4a85557102624929916dcd80126aaf2354697dc0406efd0a345902. Apps such as AppVerifier or apksigner can show the fingerprint of the file you downloaded." } },
+    { "@type": "Question", "name": "Is Open Camera free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. It is free, has no ads and is open source under the Apache-2.0 license." } }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Open Camera home">
+      <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#0f6e6a"/><path d="M330 205A90 90 0 1 0 330 307" fill="none" stroke="#fff" stroke-width="36" stroke-linecap="round"/><circle cx="256" cy="256" r="33" fill="#fff"/></svg>
+      Open Camera
+    </a>
+    <nav class="modes" aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#lenses">Lens profiles</a>
+      <a href="#download">Download</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="lang" href="/vi" hreflang="vi" lang="vi">Tiếng Việt</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <span class="tag"><span class="dot" aria-hidden="true"></span>Beta 0.1.0-beta9 · pre-release</span>
+        <h1 id="hero-title">A camera that knows <em>your phone's lenses</em>.</h1>
+        <p class="lede">Open Camera is a free, open-source camera for Android 8.0 and newer. Multi-frame HDR and Night, Pro controls with RAW, looks and Log video, all processed on the phone. No ads, no trackers.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/hoanglt1223/open-camera/releases/download/v0.1.0-beta9/open-camera-0.1.0-beta9.apk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+            Download APK <small>full · ~160 MB</small>
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/hoanglt1223/open-camera/releases/download/v0.1.0-beta9/open-camera-0.1.0-beta9-foss.apk">
+            FOSS build <small>~18 MB</small>
+          </a>
+        </div>
+        <p class="cta-note">Beta builds from GitHub releases, signed by the project. Not on Google Play. FOSS leaves out the ML runtimes and OCR; <a href="#download">compare builds</a>.</p>
+        <ul class="channels" aria-label="Other ways to install">
+          <li><a href="https://hoanglt1223.github.io/open-camera-fdroid/repo?fingerprint=25CB5CB382DF8BA83A046EBA1E4B10EB37302296BE9A48597F6689A09C95BE1B">Add F-Droid repo</a></li>
+          <li><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/hoanglt1223/open-camera">Add to Obtainium</a></li>
+          <li><a href="https://github.com/hoanglt1223/open-camera">Source on GitHub</a></li>
+        </ul>
+      </div>
+      <div class="phone">
+        <img src="/assets/img/shot-1-720.webp" srcset="/assets/img/shot-1-360.webp 360w, /assets/img/shot-1-720.webp 720w" sizes="(min-width: 960px) 300px, 76vw" width="720" height="1600" alt="Open Camera in Portrait mode: frosted top bar with flash, HDR, timer and settings, zoom chips 0.6, 1x and 2, and the mode strip More, Night, Portrait, Photo, Video" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Features</p>
+        <h2 id="features-title">Everything a phone camera should do, on the device.</h2>
+        <p class="lede">Built on CameraX and Camera2, forked from LineageOS Aperture. Frames are aligned and merged on the phone, not in a cloud.</p>
+      </div>
+      <div class="grid">
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="12" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg></div>
+          <h3>Multi-frame HDR and Night</h3>
+          <p>Several frames are aligned and merged on the device. HDR and Night shots are saved as Ultra HDR on Android 14 and newer.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></div>
+          <h3>Astro and long exposure</h3>
+          <p>Astro mode for long exposures on a tripod, plus Moon, Long exposure, Light trails and Slow shutter.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"/></svg></div>
+          <h3>Pro mode with RAW</h3>
+          <p>Manual ISO, shutter, focus and white balance, with RAW (DNG) capture. Pro video too.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg></div>
+          <h3>Looks, styles and an editor</h3>
+          <p>Colour looks, frames and adjustable photographic styles you can save as editor presets. The photo editor can remove objects.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></div>
+          <h3>Log video with LUT preview</h3>
+          <p>Record Log with a LUT preview and get a .cube file per clip. Slow-mo, Time-lapse, Hyperlapse and Short video modes.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
+          <h3>Macro that falls back safely</h3>
+          <p>On phones with a macro camera: full-size shots, tap to focus, torch, looks and styles. It falls back to the main camera if it fails, and Photo suggests Macro when the subject is too close.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div>
+          <h3>Document mode</h3>
+          <p>Auto capture, offline OCR and searchable PDF. QR and barcode scanning are built in.</p>
+          <span class="note">FULL BUILD</span>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></div>
+          <h3>Smart timer and shot check</h3>
+          <p>Start the timer with a palm or a smile, or shoot with a headset or Bluetooth remote. A warning shows when a photo looks blurred or eyes are closed.</p>
+          <span class="note">PALM, SMILE AND SHOT CHECK: FULL BUILD</span>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="3"/><rect x="6" y="14" width="12" height="6" rx="3"/></svg></div>
+          <h3>Glass UI, steady preview</h3>
+          <p>Static black bars and frosted capsules, larger touch targets and TalkBack actions. Zero shutter lag where it does not slow the viewfinder.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="screens" aria-labelledby="screens-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Screenshots</p>
+        <h2 id="screens-title">Real screens from a real phone.</h2>
+        <p class="lede">Straight from the app. Nothing here is a mock-up.</p>
+      </div>
+      <div class="shots">
+        <figure class="reveal">
+          <div class="phone"><img src="/assets/img/shot-1-720.webp" srcset="/assets/img/shot-1-360.webp 360w, /assets/img/shot-1-720.webp 720w" sizes="(min-width: 760px) 300px, 78vw" width="720" height="1600" loading="lazy" decoding="async" alt="Portrait mode with the 0.6, 1x and 2 zoom chips and the mode strip"></div>
+          <figcaption><strong>Photo modes</strong>Swipe between Night, Portrait, Photo and Video. Zoom chips come from your lens profile.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <div class="phone"><img src="/assets/img/shot-2-720.webp" srcset="/assets/img/shot-2-360.webp 360w, /assets/img/shot-2-720.webp 720w" sizes="(min-width: 760px) 300px, 78vw" width="720" height="1600" loading="lazy" decoding="async" alt="Video mode with 1080p, 30 FPS and microphone toggles in the top bar and a red record button"></div>
+          <figcaption><strong>Video</strong>Resolution, frame rate and microphone one tap away, with Pro and Scan next door.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <div class="phone"><img src="/assets/img/shot-3-720.webp" srcset="/assets/img/shot-3-360.webp 360w, /assets/img/shot-3-720.webp 720w" sizes="(min-width: 760px) 300px, 78vw" width="720" height="1600" loading="lazy" decoding="async" alt="More modes sheet listing Pro video, Slow-mo, Time-lapse, Hyperlapse, Short video, Slow shutter, Time freeze, Panorama, Document, Moon, Long exposure, Light trails, Remove people, Focus stack, Sports burst and Astro"></div>
+          <figcaption><strong>More modes</strong>Panorama, Document, Astro, Focus stack, Sports burst, Remove people and more.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="lenses" aria-labelledby="lenses-title">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Lens profiles for your phone</p>
+        <h2 id="lenses-title">The right lens behind every zoom chip.</h2>
+        <div class="chips" aria-hidden="true"><span>0.6</span><span class="on">1×</span><span>2</span></div>
+        <p class="lede">Phones hide and duplicate cameras. On first launch Open Camera reads the Camera2 list off the main thread and builds a profile for your phone.</p>
+        <ul class="checks">
+          <li>Duplicate camera ids are merged.</li>
+          <li>Low-resolution macro and depth sensors are kept out of the zoom stops.</li>
+          <li>A 2x crop stop is added when there is no telephoto.</li>
+          <li>Bundled profiles from the open <a href="https://github.com/hoanglt1223/open-camera-profiles">open-camera-profiles</a> repository add measured lenses and the maker's stop labels.</li>
+          <li>Pin a profile in Settings &gt; Device profile, or export yours as JSON.</li>
+        </ul>
+      </div>
+      <div class="panel reveal">
+        <h3>Send device report <span class="tag">new in beta9</span></h3>
+        <p class="muted">Settings &gt; Send device report. Help your phone get a checked profile.</p>
+        <ol class="steps">
+          <li>Point the phone at something colourful and hold still. The app opens every zoom chip and reads a frame from each lens.</li>
+          <li>You see the result per lens: works in colour, opens but the picture is grey, or does not open.</li>
+          <li>You read the full report first, then tap Send, or Share it with an app you choose instead.</li>
+        </ol>
+        <div class="sent">
+          <div>
+            <h4>Sent</h4>
+            <p>Phone model, Android build, the camera list and the lens test results.</p>
+          </div>
+          <div>
+            <h4>Never sent</h4>
+            <p>No photos, location, accounts or serial numbers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="download" aria-labelledby="download-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Download · pre-release</p>
+        <h2 id="download-title">Two builds. Same camera.</h2>
+        <p class="lede">Both are signed beta releases on GitHub. The foss build is the one prepared for the main <span class="nb">F-Droid</span> repository.</p>
+      </div>
+      <div class="compare">
+        <article class="plan featured">
+          <header><h3>Full</h3><span class="size">~160 MB</span></header>
+          <ul>
+            <li>Every photo and video mode</li>
+            <li>AI features with bundled LiteRT and ONNX Runtime models</li>
+            <li>Portrait and Panorama</li>
+            <li>Document mode with offline OCR and searchable PDF</li>
+            <li>OpenCV based retouch tools, including object removal</li>
+            <li>Served by the self-hosted F-Droid repo</li>
+          </ul>
+          <a class="btn btn-primary" href="https://github.com/hoanglt1223/open-camera/releases/download/v0.1.0-beta9/open-camera-0.1.0-beta9.apk">Download full APK</a>
+        </article>
+        <article class="plan">
+          <header><h3>FOSS</h3><span class="size">~18 MB</span></header>
+          <ul>
+            <li>HDR, Night, Astro, Pro with RAW, looks, video and Macro</li>
+            <li>Lens profiles and Send device report</li>
+            <li>No prebuilt ML runtimes, OpenCV or models</li>
+            <li class="no">AI features hide themselves</li>
+            <li class="no">No Portrait, Panorama or Document mode (no OCR)</li>
+            <li class="no">No OpenCV based retouch tools</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://github.com/hoanglt1223/open-camera/releases/download/v0.1.0-beta9/open-camera-0.1.0-beta9-foss.apk">Download FOSS APK</a>
+        </article>
+      </div>
+      <div class="more-dl">
+        <a href="https://hoanglt1223.github.io/open-camera-fdroid/repo?fingerprint=25CB5CB382DF8BA83A046EBA1E4B10EB37302296BE9A48597F6689A09C95BE1B"><strong>Self-hosted F-Droid repo</strong><span>Updates in F-Droid, Neo Store or Droid-ify</span></a>
+        <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/hoanglt1223/open-camera"><strong>Add to Obtainium</strong><span>Track GitHub releases automatically</span></a>
+        <a href="https://github.com/hoanglt1223/open-camera/releases"><strong>All releases</strong><span>Changelogs and older builds</span></a>
+        <a href="https://github.com/hoanglt1223/open-camera"><strong>Source code</strong><span>Apache-2.0 on GitHub</span></a>
+      </div>
+      <p class="fp">F-Droid repo fingerprint (SHA-256): <code id="fp-repo">25CB5CB382DF8BA83A046EBA1E4B10EB37302296BE9A48597F6689A09C95BE1B</code><button class="copy" type="button" data-copy="fp-repo" data-done="Copied" hidden>Copy</button><br>
+      APK signing certificate (SHA-256): <code id="fp-apk">999623e2de4a85557102624929916dcd80126aaf2354697dc0406efd0a345902</code><button class="copy" type="button" data-copy="fp-apk" data-done="Copied" hidden>Copy</button></p>
+    </div>
+  </section>
+
+  <section class="section" id="privacy" aria-labelledby="privacy-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Privacy</p>
+        <h2 id="privacy-title">Your photos stay on your phone.</h2>
+      </div>
+      <div class="pillars">
+        <div class="pillar reveal"><h3>No ads, no trackers</h3><p>No advertising and no analytics SDKs. This website has none either.</p></div>
+        <div class="pillar reveal"><h3>Offline by default</h3><p>No network access by default. Optional models come from the project's GitHub releases only after you confirm, and are checked against a SHA-256 hash.</p></div>
+        <div class="pillar reveal"><h3>Crash reports stay local</h3><p>Reports are kept on the device unless you share them yourself. Device reports are sent only when you tap Send.</p></div>
+        <div class="pillar reveal"><h3>Open source</h3><p>Apache-2.0. Read the code, build it yourself or ship it in a ROM.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="devices" aria-labelledby="devices-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Supported devices</p>
+        <h2 id="devices-title">Works on most Android 8.0+ phones.</h2>
+        <p class="lede">The automatic profile covers phones without a bundled one. If a lens is missing or grey on yours, send a device report.</p>
+      </div>
+      <div class="devices">
+        <div class="device"><strong>Xiaomi Mi 10T Lite (gauguin)</strong><span>Tested device</span></div>
+        <div class="device"><strong>POCO X8 Pro / REDMI Turbo 5</strong><span>Lens profile added: 0.6, 1 and 2x stops</span></div>
+        <div class="device"><strong>Any other Android 8.0+ phone</strong><span>Automatic profile from the Camera2 scan</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">Questions</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Is this the same app as the Open Camera on Google Play?</summary>
+          <div><p>No. This Open Camera (<code>dev.opencamera.app</code>) is a separate project, forked from LineageOS Aperture. It is unrelated to <code>net.sourceforge.opencamera</code>, and the two can be installed side by side.</p></div>
+        </details>
+        <details>
+          <summary>Should I download the full or the foss build?</summary>
+          <div><p>Pick full (about 160 MB) if you want AI features, Portrait, Panorama, Document mode with offline OCR and the retouch tools. Pick foss (about 18 MB) if you want a small build without prebuilt ML runtimes, OpenCV or models. Everything else is the same.</p></div>
+        </details>
+        <details>
+          <summary>Is it on Google Play or F-Droid?</summary>
+          <div><p>It is not on Google Play. Inclusion in the main F-Droid repository is pending. Today you can install the signed APK from <a href="https://github.com/hoanglt1223/open-camera/releases">GitHub releases</a>, or add the <a href="https://hoanglt1223.github.io/open-camera-fdroid/repo?fingerprint=25CB5CB382DF8BA83A046EBA1E4B10EB37302296BE9A48597F6689A09C95BE1B">project's own F-Droid repository</a> to F-Droid, Neo Store or Droid-ify to get updates.</p></div>
+        </details>
+        <details>
+          <summary>Does the app connect to the internet?</summary>
+          <div><p>Not by default. Optional models are downloaded from the project's GitHub releases only after you confirm, and are checked against a SHA-256 hash. A device report is sent only when you tap Send after reading it. Crash reports stay on the phone unless you share them.</p></div>
+        </details>
+        <details>
+          <summary>Will it work on my phone?</summary>
+          <div><p>Open Camera works on most phones with Android 8.0 or newer. It scans your cameras on first launch and builds a lens profile. It is tested on the Xiaomi Mi 10T Lite, and a POCO X8 Pro / REDMI Turbo 5 profile is bundled.</p></div>
+        </details>
+        <details>
+          <summary>How do I check that the APK is genuine?</summary>
+          <div><p>Release APKs are signed with a certificate whose SHA-256 fingerprint is <code>999623e2de4a85557102624929916dcd80126aaf2354697dc0406efd0a345902</code>. Apps such as AppVerifier or <code>apksigner</code> can show the fingerprint of the file you downloaded.</p></div>
+        </details>
+        <details>
+          <summary>Is Open Camera free?</summary>
+          <div><p>Yes. It is free, has no ads and is open source under the Apache-2.0 license.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="/" aria-label="Open Camera home">
+        <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#0f6e6a"/><path d="M330 205A90 90 0 1 0 330 307" fill="none" stroke="#fff" stroke-width="36" stroke-linecap="round"/><circle cx="256" cy="256" r="33" fill="#fff"/></svg>
+        Open Camera
+      </a>
+      <p>Open-source Android camera, licensed Apache-2.0. Forked from LineageOS Aperture.</p>
+      <p>Not affiliated with <code>net.sourceforge.opencamera</code>. RAW decoding for camera-maker files uses LibRaw (LGPL-2.1) as a separate shared library.</p>
+    </div>
+    <div>
+      <h2>Get it</h2>
+      <ul>
+        <li><a href="https://github.com/hoanglt1223/open-camera/releases">GitHub releases</a></li>
+        <li><a href="https://hoanglt1223.github.io/open-camera-fdroid/repo?fingerprint=25CB5CB382DF8BA83A046EBA1E4B10EB37302296BE9A48597F6689A09C95BE1B">F-Droid repo</a></li>
+        <li><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/hoanglt1223/open-camera">Add to Obtainium</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Project</h2>
+      <ul>
+        <li><a href="https://github.com/hoanglt1223/open-camera">Source code</a></li>
+        <li><a href="https://github.com/hoanglt1223/open-camera/blob/main/LICENSES/Apache-2.0.txt">License</a></li>
+        <li><a href="/vi" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

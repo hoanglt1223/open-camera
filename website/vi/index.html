@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Camera cho Android: máy ảnh mã nguồn mở có HDR, chụp đêm, Pro</title>
+<meta name="description" content="Open Camera là ứng dụng máy ảnh Android miễn phí, mã nguồn mở (Apache-2.0): HDR nhiều khung, chụp đêm, bộ màu, chế độ Pro chụp RAW và hồ sơ ống kính cho từng điện thoại. Không quảng cáo, không theo dõi.">
+<link rel="canonical" href="https://opencam.hoangha.shop/vi">
+<link rel="alternate" hreflang="en" href="https://opencam.hoangha.shop/">
+<link rel="alternate" hreflang="vi" href="https://opencam.hoangha.shop/vi">
+<link rel="alternate" hreflang="x-default" href="https://opencam.hoangha.shop/">
+<meta name="theme-color" content="#0b1414">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Open Camera">
+<meta property="og:title" content="Open Camera cho Android: máy ảnh mã nguồn mở có HDR, chụp đêm, Pro">
+<meta property="og:description" content="HDR nhiều khung, chụp đêm, bộ màu, chế độ Pro chụp RAW và hồ sơ ống kính cho từng điện thoại. Miễn phí, mã nguồn mở, không quảng cáo, không theo dõi.">
+<meta property="og:url" content="https://opencam.hoangha.shop/vi">
+<meta property="og:image" content="https://opencam.hoangha.shop/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo Open Camera và màn hình chụp ở chế độ Chân dung với các nút zoom 0.6, 1x và 2">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Open Camera cho Android: máy ảnh mã nguồn mở có HDR, chụp đêm, Pro">
+<meta name="twitter:description" content="HDR nhiều khung, chụp đêm, bộ màu, chế độ Pro chụp RAW và hồ sơ ống kính cho từng điện thoại. Miễn phí, mã nguồn mở.">
+<meta name="twitter:image" content="https://opencam.hoangha.shop/og-image.png">
+<link rel="preload" as="image" href="/assets/img/shot-1-720.webp" imagesrcset="/assets/img/shot-1-360.webp 360w, /assets/img/shot-1-720.webp 720w" imagesizes="320px" fetchpriority="high">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Open Camera",
+  "alternateName": "dev.opencamera.app",
+  "description": "Ứng dụng máy ảnh Android mã nguồn mở có HDR nhiều khung, chụp đêm, bộ màu, chế độ Pro chụp RAW và hồ sơ ống kính cho từng điện thoại.",
+  "url": "https://opencam.hoangha.shop/vi",
+  "inLanguage": "vi",
+  "operatingSystem": "Android 8.0 trở lên",
+  "applicationCategory": "MultimediaApplication",
+  "applicationSubCategory": "PhotographyApplication",
+  "softwareVersion": "0.1.0-beta9",
+  "downloadUrl": "https://github.com/hoanglt1223/open-camera/releases/download/v0.1.0-beta9/open-camera-0.1.0-beta9.apk",
+  "installUrl": "https://github.com/hoanglt1223/open-camera/releases",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "isAccessibleForFree": true,
+  "image": "https://opencam.hoangha.shop/og-image.png",
+  "screenshot": [
+    "https://opencam.hoangha.shop/assets/img/shot-1-720.webp",
+    "https://opencam.hoangha.shop/assets/img/shot-2-720.webp",
+    "https://opencam.hoangha.shop/assets/img/shot-3-720.webp"
+  ],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "sameAs": ["https://github.com/hoanglt1223/open-camera"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "vi",
+  "mainEntity": [
+    { "@type": "Question", "name": "Đây có phải ứng dụng Open Camera trên Google Play không?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Không. Open Camera này (dev.opencamera.app) là một dự án riêng, phát triển từ LineageOS Aperture. Nó không liên quan đến net.sourceforge.opencamera, và hai ứng dụng có thể cài song song." } },
+    { "@type": "Question", "name": "Nên tải bản full hay bản foss?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Chọn full (khoảng 160 MB) nếu bạn muốn các tính năng AI, Chân dung, Toàn cảnh, chế độ Tài liệu có OCR ngoại tuyến và công cụ chỉnh sửa. Chọn foss (khoảng 18 MB) nếu bạn muốn bản nhẹ, không kèm thư viện ML dựng sẵn, OpenCV hay model. Mọi thứ khác đều giống nhau." } },
+    { "@type": "Question", "name": "Ứng dụng có trên Google Play hay F-Droid không?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Ứng dụng không có trên Google Play. Việc đưa lên kho F-Droid chính đang chờ duyệt. Hiện bạn có thể cài APK đã ký từ trang phát hành GitHub, hoặc thêm kho F-Droid riêng của dự án vào F-Droid, Neo Store hay Droid-ify để nhận bản cập nhật." } },
+    { "@type": "Question", "name": "Ứng dụng có kết nối Internet không?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Mặc định là không. Các model tùy chọn chỉ được tải từ trang phát hành GitHub của dự án sau khi bạn đồng ý, và được kiểm tra bằng mã băm SHA-256. Báo cáo thiết bị chỉ được gửi khi bạn đã đọc và bấm Gửi. Báo cáo lỗi nằm trên máy, trừ khi bạn tự chia sẻ." } },
+    { "@type": "Question", "name": "Điện thoại của tôi có dùng được không?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Open Camera chạy được trên hầu hết điện thoại Android 8.0 trở lên. Lần mở đầu tiên, ứng dụng quét các camera và tạo hồ sơ ống kính. Ứng dụng đã được thử trên Xiaomi Mi 10T Lite, và có sẵn hồ sơ cho POCO X8 Pro / REDMI Turbo 5." } },
+    { "@type": "Question", "name": "Làm sao kiểm tra APK là bản chính chủ?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Các APK phát hành được ký bằng chứng chỉ có dấu vân tay SHA-256 là 999623e2de4a85557102624929916dcd80126aaf2354697dc0406efd0a345902. Các ứng dụng như AppVerifier hoặc apksigner có thể hiển thị dấu vân tay của tệp bạn đã tải." } },
+    { "@type": "Question", "name": "Open Camera có miễn phí không?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Có. Ứng dụng miễn phí, không quảng cáo và là mã nguồn mở theo giấy phép Apache-2.0." } }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua, đến nội dung</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/vi" aria-label="Trang chủ Open Camera">
+      <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#0f6e6a"/><path d="M330 205A90 90 0 1 0 330 307" fill="none" stroke="#fff" stroke-width="36" stroke-linecap="round"/><circle cx="256" cy="256" r="33" fill="#fff"/></svg>
+      Open Camera
+    </a>
+    <nav class="modes" aria-label="Các mục">
+      <a href="#features">Tính năng</a>
+      <a href="#lenses">Hồ sơ ống kính</a>
+      <a href="#download">Tải về</a>
+      <a href="#privacy">Quyền riêng tư</a>
+      <a href="#faq">Hỏi đáp</a>
+    </nav>
+    <a class="lang" href="/" hreflang="en" lang="en">English</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <span class="tag"><span class="dot" aria-hidden="true"></span>Beta 0.1.0-beta9 · bản thử nghiệm</span>
+        <h1 id="hero-title">Máy ảnh hiểu rõ <em>từng ống kính trên máy bạn</em>.</h1>
+        <p class="lede">Open Camera là ứng dụng máy ảnh miễn phí, mã nguồn mở cho Android 8.0 trở lên. HDR và chụp đêm nhiều khung, chế độ Pro chụp RAW, bộ màu và quay video Log, tất cả xử lý ngay trên điện thoại. Không quảng cáo, không theo dõi.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/hoanglt1223/open-camera/releases/download/v0.1.0-beta9/open-camera-0.1.0-beta9.apk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+            Tải APK <small>bản full · ~160 MB</small>
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/hoanglt1223/open-camera/releases/download/v0.1.0-beta9/open-camera-0.1.0-beta9-foss.apk">
+            Bản FOSS <small>~18 MB</small>
+          </a>
+        </div>
+        <p class="cta-note">Bản beta trên trang phát hành GitHub, do dự án ký. Không có trên Google Play. Bản FOSS bỏ thư viện ML và OCR; <a href="#download">so sánh hai bản</a>.</p>
+        <ul class="channels" aria-label="Các cách cài khác">
+          <li><a href="https://hoanglt1223.github.io/open-camera-fdroid/repo?fingerprint=25CB5CB382DF8BA83A046EBA1E4B10EB37302296BE9A48597F6689A09C95BE1B">Thêm kho F-Droid</a></li>
+          <li><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/hoanglt1223/open-camera">Thêm vào Obtainium</a></li>
+          <li><a href="https://github.com/hoanglt1223/open-camera">Mã nguồn trên GitHub</a></li>
+        </ul>
+      </div>
+      <div class="phone">
+        <img src="/assets/img/shot-1-720.webp" srcset="/assets/img/shot-1-360.webp 360w, /assets/img/shot-1-720.webp 720w" sizes="(min-width: 960px) 300px, 76vw" width="720" height="1600" alt="Open Camera ở chế độ Chân dung: thanh trên mờ kính có đèn flash, HDR, hẹn giờ và cài đặt, nút zoom 0.6, 1x và 2, cùng dải chế độ More, Night, Portrait, Photo, Video" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Tính năng</p>
+        <h2 id="features-title">Đủ mọi thứ một máy ảnh điện thoại cần, xử lý ngay trên máy.</h2>
+        <p class="lede">Dựng trên CameraX và Camera2, phát triển từ LineageOS Aperture. Các khung hình được căn và ghép trên điện thoại, không gửi lên đám mây.</p>
+      </div>
+      <div class="grid">
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="12" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg></div>
+          <h3>HDR và chụp đêm nhiều khung</h3>
+          <p>Nhiều khung hình được căn và ghép ngay trên máy. Ảnh HDR và ảnh đêm được lưu dạng Ultra HDR trên Android 14 trở lên.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></div>
+          <h3>Thiên văn và phơi sáng dài</h3>
+          <p>Chế độ Thiên văn cho phơi sáng dài khi đặt máy trên chân máy, cùng Mặt trăng, Phơi sáng dài, Vệt sáng và Màn trập chậm.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"/></svg></div>
+          <h3>Chế độ Pro chụp RAW</h3>
+          <p>Chỉnh tay ISO, tốc độ màn trập, lấy nét và cân bằng trắng, chụp RAW (DNG). Có cả quay video Pro.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg></div>
+          <h3>Bộ màu, phong cách và trình sửa ảnh</h3>
+          <p>Bộ màu, khung ảnh và phong cách nhiếp ảnh tùy chỉnh, lưu được thành preset trong trình sửa. Trình sửa ảnh xóa được vật thể.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></div>
+          <h3>Video Log xem trước bằng LUT</h3>
+          <p>Quay Log, xem trước bằng LUT và nhận một tệp .cube cho mỗi clip. Có Quay chậm, Tua nhanh, Hyperlapse và Video ngắn.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
+          <h3>Macro có đường lui an toàn</h3>
+          <p>Trên máy có camera macro: ảnh đủ độ phân giải, chạm để lấy nét, đèn pin, bộ màu và phong cách. Lỗi thì tự quay về camera chính, và chế độ Ảnh gợi ý Macro khi vật quá gần.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div>
+          <h3>Chế độ Tài liệu</h3>
+          <p>Tự chụp, nhận dạng chữ (OCR) ngoại tuyến và xuất PDF tìm kiếm được. Có sẵn quét mã QR và mã vạch.</p>
+          <span class="note">CHỈ BẢN FULL</span>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></div>
+          <h3>Hẹn giờ thông minh, kiểm tra ảnh</h3>
+          <p>Bắt đầu hẹn giờ bằng bàn tay hoặc nụ cười, hay chụp bằng tai nghe hoặc remote Bluetooth. Cảnh báo khi ảnh bị mờ hoặc có người nhắm mắt.</p>
+          <span class="note">BÀN TAY, NỤ CƯỜI, KIỂM TRA ẢNH: CHỈ BẢN FULL</span>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="3"/><rect x="6" y="14" width="12" height="6" rx="3"/></svg></div>
+          <h3>Giao diện Glass, khung ngắm mượt</h3>
+          <p>Thanh đen cố định và các nút dạng viên kính mờ, vùng chạm lớn hơn, hỗ trợ TalkBack. Chụp không độ trễ ở những máy mà nó không làm khung ngắm giật.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="screens" aria-labelledby="screens-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Ảnh chụp màn hình</p>
+        <h2 id="screens-title">Màn hình thật, từ điện thoại thật.</h2>
+        <p class="lede">Lấy thẳng từ ứng dụng, không phải ảnh dựng.</p>
+      </div>
+      <div class="shots">
+        <figure class="reveal">
+          <div class="phone"><img src="/assets/img/shot-1-720.webp" srcset="/assets/img/shot-1-360.webp 360w, /assets/img/shot-1-720.webp 720w" sizes="(min-width: 760px) 300px, 78vw" width="720" height="1600" loading="lazy" decoding="async" alt="Chế độ Chân dung với các nút zoom 0.6, 1x, 2 và dải chế độ"></div>
+          <figcaption><strong>Các chế độ chụp</strong>Vuốt qua lại giữa Đêm, Chân dung, Ảnh và Video. Nút zoom lấy từ hồ sơ ống kính của máy bạn.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <div class="phone"><img src="/assets/img/shot-2-720.webp" srcset="/assets/img/shot-2-360.webp 360w, /assets/img/shot-2-720.webp 720w" sizes="(min-width: 760px) 300px, 78vw" width="720" height="1600" loading="lazy" decoding="async" alt="Chế độ Video với nút 1080p, 30 FPS và micro trên thanh trên cùng, nút quay màu đỏ"></div>
+          <figcaption><strong>Video</strong>Độ phân giải, tốc độ khung hình và micro chỉ cách một lần chạm, ngay cạnh Pro và Quét mã.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <div class="phone"><img src="/assets/img/shot-3-720.webp" srcset="/assets/img/shot-3-360.webp 360w, /assets/img/shot-3-720.webp 720w" sizes="(min-width: 760px) 300px, 78vw" width="720" height="1600" loading="lazy" decoding="async" alt="Bảng Thêm chế độ gồm Pro video, Slow-mo, Time-lapse, Hyperlapse, Short video, Slow shutter, Time freeze, Panorama, Document, Moon, Long exposure, Light trails, Remove people, Focus stack, Sports burst và Astro"></div>
+          <figcaption><strong>Thêm chế độ</strong>Toàn cảnh, Tài liệu, Thiên văn, Chồng tiêu cự, Chụp thể thao, Xóa người qua đường và nhiều nữa.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="lenses" aria-labelledby="lenses-title">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Hồ sơ ống kính cho máy bạn</p>
+        <h2 id="lenses-title">Đúng ống kính sau mỗi nút zoom.</h2>
+        <div class="chips" aria-hidden="true"><span>0.6</span><span class="on">1×</span><span>2</span></div>
+        <p class="lede">Điện thoại hay giấu và nhân đôi camera. Lần mở đầu tiên, Open Camera đọc danh sách Camera2 ở luồng nền và tạo hồ sơ riêng cho máy bạn.</p>
+        <ul class="checks">
+          <li>Gộp các mã camera trùng nhau.</li>
+          <li>Bỏ cảm biến macro và cảm biến độ sâu độ phân giải thấp khỏi các mức zoom.</li>
+          <li>Thêm mức crop 2x khi máy không có ống tele.</li>
+          <li>Hồ sơ có sẵn từ kho mở <a href="https://github.com/hoanglt1223/open-camera-profiles">open-camera-profiles</a> bổ sung ống kính đã đo và nhãn zoom theo hãng.</li>
+          <li>Ghim hồ sơ trong Cài đặt &gt; Hồ sơ thiết bị, hoặc xuất hồ sơ của bạn ra JSON.</li>
+        </ul>
+      </div>
+      <div class="panel reveal">
+        <h3>Gửi báo cáo thiết bị <span class="tag">mới ở beta9</span></h3>
+        <p class="muted">Cài đặt &gt; Gửi báo cáo thiết bị. Giúp máy bạn có hồ sơ đã kiểm tra.</p>
+        <ol class="steps">
+          <li>Hướng máy vào vật có nhiều màu và giữ yên. Ứng dụng mở từng nút zoom và đọc một khung hình từ mỗi ống kính.</li>
+          <li>Bạn thấy kết quả từng ống kính: chạy tốt có màu, mở được nhưng ảnh xám, hoặc không mở được.</li>
+          <li>Bạn đọc toàn bộ báo cáo trước, rồi mới bấm Gửi, hoặc Chia sẻ qua ứng dụng bạn chọn.</li>
+        </ol>
+        <div class="sent">
+          <div>
+            <h4>Được gửi</h4>
+            <p>Tên máy, bản dựng Android, danh sách camera và kết quả kiểm tra ống kính.</p>
+          </div>
+          <div>
+            <h4>Không bao giờ gửi</h4>
+            <p>Không ảnh, không vị trí, không tài khoản, không số sê-ri.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="download" aria-labelledby="download-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Tải về · bản thử nghiệm</p>
+        <h2 id="download-title">Hai bản dựng. Cùng một máy ảnh.</h2>
+        <p class="lede">Cả hai đều là bản beta đã ký trên GitHub. Bản foss là bản chuẩn bị cho kho <span class="nb">F-Droid</span> chính.</p>
+      </div>
+      <div class="compare">
+        <article class="plan featured">
+          <header><h3>Full</h3><span class="size">~160 MB</span></header>
+          <ul>
+            <li>Mọi chế độ chụp ảnh và quay video</li>
+            <li>Tính năng AI với model LiteRT và ONNX Runtime đi kèm</li>
+            <li>Chân dung và Toàn cảnh</li>
+            <li>Chế độ Tài liệu có OCR ngoại tuyến và PDF tìm kiếm được</li>
+            <li>Công cụ chỉnh sửa dựa trên OpenCV, gồm xóa vật thể</li>
+            <li>Có trong kho F-Droid riêng của dự án</li>
+          </ul>
+          <a class="btn btn-primary" href="https://github.com/hoanglt1223/open-camera/releases/download/v0.1.0-beta9/open-camera-0.1.0-beta9.apk">Tải APK bản full</a>
+        </article>
+        <article class="plan">
+          <header><h3>FOSS</h3><span class="size">~18 MB</span></header>
+          <ul>
+            <li>HDR, chụp đêm, Thiên văn, Pro chụp RAW, bộ màu, video và Macro</li>
+            <li>Hồ sơ ống kính và Gửi báo cáo thiết bị</li>
+            <li>Không kèm thư viện ML dựng sẵn, OpenCV hay model</li>
+            <li class="no">Các tính năng AI tự ẩn</li>
+            <li class="no">Không có Chân dung, Toàn cảnh, chế độ Tài liệu (không OCR)</li>
+            <li class="no">Không có công cụ chỉnh sửa dựa trên OpenCV</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://github.com/hoanglt1223/open-camera/releases/download/v0.1.0-beta9/open-camera-0.1.0-beta9-foss.apk">Tải APK bản FOSS</a>
+        </article>
+      </div>
+      <div class="more-dl">
+        <a href="https://hoanglt1223.github.io/open-camera-fdroid/repo?fingerprint=25CB5CB382DF8BA83A046EBA1E4B10EB37302296BE9A48597F6689A09C95BE1B"><strong>Kho F-Droid riêng</strong><span>Cập nhật qua F-Droid, Neo Store hoặc Droid-ify</span></a>
+        <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/hoanglt1223/open-camera"><strong>Thêm vào Obtainium</strong><span>Tự theo dõi bản phát hành trên GitHub</span></a>
+        <a href="https://github.com/hoanglt1223/open-camera/releases"><strong>Mọi bản phát hành</strong><span>Nhật ký thay đổi và các bản cũ</span></a>
+        <a href="https://github.com/hoanglt1223/open-camera"><strong>Mã nguồn</strong><span>Apache-2.0 trên GitHub</span></a>
+      </div>
+      <p class="fp">Dấu vân tay kho F-Droid (SHA-256): <code id="fp-repo">25CB5CB382DF8BA83A046EBA1E4B10EB37302296BE9A48597F6689A09C95BE1B</code><button class="copy" type="button" data-copy="fp-repo" data-done="Đã chép" hidden>Chép</button><br>
+      Chứng chỉ ký APK (SHA-256): <code id="fp-apk">999623e2de4a85557102624929916dcd80126aaf2354697dc0406efd0a345902</code><button class="copy" type="button" data-copy="fp-apk" data-done="Đã chép" hidden>Chép</button></p>
+    </div>
+  </section>
+
+  <section class="section" id="privacy" aria-labelledby="privacy-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Quyền riêng tư</p>
+        <h2 id="privacy-title">Ảnh của bạn ở lại trên điện thoại của bạn.</h2>
+      </div>
+      <div class="pillars">
+        <div class="pillar reveal"><h3>Không quảng cáo, không theo dõi</h3><p>Không quảng cáo, không SDK phân tích. Trang web này cũng vậy.</p></div>
+        <div class="pillar reveal"><h3>Mặc định ngoại tuyến</h3><p>Mặc định không dùng mạng. Model tùy chọn chỉ được tải từ trang phát hành GitHub của dự án sau khi bạn đồng ý, và được kiểm tra bằng mã băm SHA-256.</p></div>
+        <div class="pillar reveal"><h3>Báo cáo lỗi nằm trên máy</h3><p>Báo cáo lỗi chỉ lưu trên máy, trừ khi bạn tự chia sẻ. Báo cáo thiết bị chỉ gửi khi bạn bấm Gửi.</p></div>
+        <div class="pillar reveal"><h3>Mã nguồn mở</h3><p>Giấy phép Apache-2.0. Đọc mã, tự dựng hoặc đưa vào ROM của bạn.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="devices" aria-labelledby="devices-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Thiết bị hỗ trợ</p>
+        <h2 id="devices-title">Chạy trên hầu hết điện thoại Android 8.0 trở lên.</h2>
+        <p class="lede">Hồ sơ tự động dùng cho các máy chưa có hồ sơ sẵn. Nếu máy bạn thiếu ống kính hoặc ảnh bị xám, hãy gửi báo cáo thiết bị.</p>
+      </div>
+      <div class="devices">
+        <div class="device"><strong>Xiaomi Mi 10T Lite (gauguin)</strong><span>Máy đã thử nghiệm</span></div>
+        <div class="device"><strong>POCO X8 Pro / REDMI Turbo 5</strong><span>Đã thêm hồ sơ ống kính: mức 0.6, 1 và 2x</span></div>
+        <div class="device"><strong>Các máy Android 8.0+ khác</strong><span>Hồ sơ tự động từ lần quét Camera2</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Hỏi đáp</p>
+        <h2 id="faq-title">Câu hỏi thường gặp</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Đây có phải ứng dụng Open Camera trên Google Play không?</summary>
+          <div><p>Không. Open Camera này (<code>dev.opencamera.app</code>) là một dự án riêng, phát triển từ LineageOS Aperture. Nó không liên quan đến <code>net.sourceforge.opencamera</code>, và hai ứng dụng có thể cài song song.</p></div>
+        </details>
+        <details>
+          <summary>Nên tải bản full hay bản foss?</summary>
+          <div><p>Chọn full (khoảng 160 MB) nếu bạn muốn các tính năng AI, Chân dung, Toàn cảnh, chế độ Tài liệu có OCR ngoại tuyến và công cụ chỉnh sửa. Chọn foss (khoảng 18 MB) nếu bạn muốn bản nhẹ, không kèm thư viện ML dựng sẵn, OpenCV hay model. Mọi thứ khác đều giống nhau.</p></div>
+        </details>
+        <details>
+          <summary>Ứng dụng có trên Google Play hay F-Droid không?</summary>
+          <div><p>Ứng dụng không có trên Google Play. Việc đưa lên kho F-Droid chính đang chờ duyệt. Hiện bạn có thể cài APK đã ký từ <a href="https://github.com/hoanglt1223/open-camera/releases">trang phát hành GitHub</a>, hoặc thêm <a href="https://hoanglt1223.github.io/open-camera-fdroid/repo?fingerprint=25CB5CB382DF8BA83A046EBA1E4B10EB37302296BE9A48597F6689A09C95BE1B">kho F-Droid riêng của dự án</a> vào F-Droid, Neo Store hay Droid-ify để nhận bản cập nhật.</p></div>
+        </details>
+        <details>
+          <summary>Ứng dụng có kết nối Internet không?</summary>
+          <div><p>Mặc định là không. Các model tùy chọn chỉ được tải từ trang phát hành GitHub của dự án sau khi bạn đồng ý, và được kiểm tra bằng mã băm SHA-256. Báo cáo thiết bị chỉ được gửi khi bạn đã đọc và bấm Gửi. Báo cáo lỗi nằm trên máy, trừ khi bạn tự chia sẻ.</p></div>
+        </details>
+        <details>
+          <summary>Điện thoại của tôi có dùng được không?</summary>
+          <div><p>Open Camera chạy được trên hầu hết điện thoại Android 8.0 trở lên. Lần mở đầu tiên, ứng dụng quét các camera và tạo hồ sơ ống kính. Ứng dụng đã được thử trên Xiaomi Mi 10T Lite, và có sẵn hồ sơ cho POCO X8 Pro / REDMI Turbo 5.</p></div>
+        </details>
+        <details>
+          <summary>Làm sao kiểm tra APK là bản chính chủ?</summary>
+          <div><p>Các APK phát hành được ký bằng chứng chỉ có dấu vân tay SHA-256 là <code>999623e2de4a85557102624929916dcd80126aaf2354697dc0406efd0a345902</code>. Các ứng dụng như AppVerifier hoặc <code>apksigner</code> có thể hiển thị dấu vân tay của tệp bạn đã tải.</p></div>
+        </details>
+        <details>
+          <summary>Open Camera có miễn phí không?</summary>
+          <div><p>Có. Ứng dụng miễn phí, không quảng cáo và là mã nguồn mở theo giấy phép Apache-2.0.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="/vi" aria-label="Trang chủ Open Camera">
+        <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#0f6e6a"/><path d="M330 205A90 90 0 1 0 330 307" fill="none" stroke="#fff" stroke-width="36" stroke-linecap="round"/><circle cx="256" cy="256" r="33" fill="#fff"/></svg>
+        Open Camera
+      </a>
+      <p>Máy ảnh Android mã nguồn mở, giấy phép Apache-2.0. Phát triển từ LineageOS Aperture.</p>
+      <p>Không liên quan đến <code>net.sourceforge.opencamera</code>. Phần giải mã RAW của các hãng máy ảnh dùng LibRaw (LGPL-2.1) dưới dạng thư viện chia sẻ riêng.</p>
+    </div>
+    <div>
+      <h2>Tải về</h2>
+      <ul>
+        <li><a href="https://github.com/hoanglt1223/open-camera/releases">Trang phát hành GitHub</a></li>
+        <li><a href="https://hoanglt1223.github.io/open-camera-fdroid/repo?fingerprint=25CB5CB382DF8BA83A046EBA1E4B10EB37302296BE9A48597F6689A09C95BE1B">Kho F-Droid</a></li>
+        <li><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/hoanglt1223/open-camera">Thêm vào Obtainium</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Dự án</h2>
+      <ul>
+        <li><a href="https://github.com/hoanglt1223/open-camera">Mã nguồn</a></li>
+        <li><a href="https://github.com/hoanglt1223/open-camera/blob/main/LICENSES/Apache-2.0.txt">Giấy phép</a></li>
+        <li><a href="/" hreflang="en" lang="en">English</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
