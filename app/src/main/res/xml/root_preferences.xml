@@ -259,6 +259,12 @@
             app:summary="@string/export_device_profile_summary"
             app:title="@string/export_device_profile_title" />
 
+        <Preference
+            app:iconSpaceReserved="false"
+            app:key="send_device_report"
+            app:summary="@string/send_device_report_summary"
+            app:title="@string/send_device_report_title" />
+
         <SwitchPreference
             app:defaultValue="false"
             app:iconSpaceReserved="false"

@@ -19,6 +19,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.annotation.CallSuper
 import androidx.annotation.Px
 import androidx.annotation.XmlRes
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.view.ViewCompat
@@ -45,6 +46,7 @@ import dev.opencamera.app.repositories.PreferencesRepository.Companion.toPrefere
 import dev.opencamera.app.utils.CameraSoundsUtils
 import dev.opencamera.app.utils.PermissionsManager
 import dev.opencamera.app.repositories.DeviceProfileRepository
+import dev.opencamera.app.repositories.DeviceReport
 import dev.opencamera.profiles.ProfileResolver
 
 class SettingsActivity : AppCompatActivity(R.layout.activity_settings) {
@@ -252,6 +254,11 @@ class SettingsActivity : AppCompatActivity(R.layout.activity_settings) {
                     }
                     startActivity(Intent.createChooser(send, null))
                 }
+                true
+            }
+
+            findPreference<Preference>("send_device_report")?.setOnPreferenceClickListener {
+                sendDeviceReport()
                 true
             }
 
@@ -467,5 +474,59 @@ private fun PreferenceFragmentCompat.setUpDeviceProfilePreference(preference: Li
             lifecycleScope.launch(Dispatchers.Main) { repository.refresh() }
             true
         }
+    }
+}
+
+private fun PreferenceFragmentCompat.sendDeviceReport() {
+    val context = requireContext()
+    val app = context.applicationContext as ApertureApplication
+    val activity = requireActivity()
+    val report = DeviceReport(context, app.deviceProfileRepository)
+    val testing = AlertDialog.Builder(context)
+        .setMessage(R.string.send_device_report_testing)
+        .setCancelable(false)
+        .show()
+    viewLifecycleOwner.lifecycleScope.launch {
+        val results = report.selfTest()
+        val json = runCatching { report.build(results) }.getOrElse {
+            testing.dismiss()
+            Toast.makeText(context, context.getString(R.string.send_device_report_failed, it.message), Toast.LENGTH_LONG).show()
+            return@launch
+        }
+        testing.dismiss()
+        val lines = results.map {
+            when {
+                !it.opened || it.colour == null ->
+                    context.getString(R.string.send_device_report_stop_failed, it.label, it.error ?: "-")
+                it.colour == true -> context.getString(R.string.send_device_report_stop_ok, it.label)
+                else -> context.getString(R.string.send_device_report_stop_grey, it.label)
+            }
+        }.ifEmpty { listOf(context.getString(R.string.send_device_report_no_camera)) }
+        val text = json.toString(2)
+        AlertDialog.Builder(context)
+            .setTitle(R.string.send_device_report_title)
+            .setMessage(
+                lines.joinToString("\n") + "\n\n" +
+                    context.getString(R.string.send_device_report_preview) + "\n\n" + text
+            )
+            .setPositiveButton(R.string.send_device_report_send) { _, _ ->
+                activity.lifecycleScope.launch {
+                    val message = runCatching { report.send(json) }.fold(
+                        { app.getString(R.string.send_device_report_sent, it) },
+                        { app.getString(R.string.send_device_report_failed, it.message) },
+                    )
+                    Toast.makeText(app, message, Toast.LENGTH_LONG).show()
+                }
+            }
+            .setNeutralButton(R.string.send_device_report_share) { _, _ ->
+                val send = Intent(Intent.ACTION_SEND).apply {
+                    type = "application/json"
+                    putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.send_device_report_title))
+                    putExtra(Intent.EXTRA_TEXT, text)
+                }
+                runCatching { startActivity(Intent.createChooser(send, null)) }
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 }
