@@ -90,6 +90,11 @@ class DeviceProfileRepository(private val context: Context) {
 
     suspend fun exportJson(): String = ProfileJson.toJson(profile()).toString(2)
 
+    /** The profile scanned on this phone, before any bundled profile is merged in. */
+    suspend fun autoProfile(): DeviceProfile = withContext(Dispatchers.Default) {
+        mutex.withLock { auto ?: resolve().let { auto!! } }
+    }
+
     private fun resolve(): DeviceProfile {
         val auto = auto ?: (read(cacheFile) ?: ProfileFactory.autoProfile(buildInfo, scan()).also {
             runCatching { cacheFile.writeText(ProfileJson.toJson(it).toString()) }

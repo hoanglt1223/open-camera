@@ -159,6 +159,18 @@
     <string name="device_profile_off">Off: plain camera list</string>
     <string name="export_device_profile_title">Export device profile</string>
     <string name="export_device_profile_summary">Share the lens profile of this device as JSON (no serial numbers or location)</string>
+    <string name="send_device_report_title">Send device report</string>
+    <string name="send_device_report_summary">Test every lens and send the result so this phone gets a checked profile. You see everything before it is sent</string>
+    <string name="send_device_report_testing">Testing lenses. Point the phone at something colourful and hold still.</string>
+    <string name="send_device_report_preview">Sent: phone model, Android build, the camera list and these test results. No photos, location, accounts or serial numbers.</string>
+    <string name="send_device_report_no_camera">No camera permission: only the camera list is sent, without the lens test.</string>
+    <string name="send_device_report_send">Send</string>
+    <string name="send_device_report_share">Share</string>
+    <string name="send_device_report_sent">Report sent, thank you (id %1$s)</string>
+    <string name="send_device_report_failed">Could not send the report: %1$s</string>
+    <string name="send_device_report_stop_ok">%1$s: works, colour</string>
+    <string name="send_device_report_stop_grey">%1$s: opens, but the picture is grey</string>
+    <string name="send_device_report_stop_failed">%1$s: does not open (%2$s)</string>
 
     <!-- Processing Preferences -->
     <string name="processing_info">On photo mode, when ZSL mode is used, only default and off values will be taken into consideration. For video mode, only default, off and fast values will be taken into consideration.</string>
