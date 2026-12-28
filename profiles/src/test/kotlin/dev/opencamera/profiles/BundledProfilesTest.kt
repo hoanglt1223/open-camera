@@ -42,4 +42,12 @@ class BundledProfilesTest {
         val build = BuildInfo("iQOO", "PD2408", "V2408A", "iQOO/PD2408/PD2408:15/test", 35)
         assertEquals("vivo/iqoo13", ProfileResolver.bestMatch(build, profiles())?.id)
     }
+
+    @Test
+    fun pocoX8ProAndRedmiTurbo5ResolveToKlee() {
+        val poco = BuildInfo("POCO", "klee", "2511FPC34G", "POCO/klee_global/klee:16/test", 36)
+        val redmi = BuildInfo("Redmi", "klee", "2511FRT34C", "Redmi/klee/klee:16/test", 36)
+        assertEquals("xiaomi/klee", ProfileResolver.bestMatch(poco, profiles())?.id)
+        assertEquals("xiaomi/klee", ProfileResolver.bestMatch(redmi, profiles())?.id)
+    }
 }
