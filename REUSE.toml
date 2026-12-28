@@ -88,3 +88,9 @@ path = "fastlane/**"
 precedence = "aggregate"
 SPDX-FileCopyrightText = "Open Camera contributors"
 SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = "website/**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Open Camera contributors"
+SPDX-License-Identifier = "Apache-2.0"
